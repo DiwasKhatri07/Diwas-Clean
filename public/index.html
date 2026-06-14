@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diwas - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('/manus-storage/background_c43c928c.gif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -1;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: -1;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .info-section {
+            margin: 20px 0;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+            font-size: 0.95em;
+        }
+
+        .label {
+            color: #60a5fa;
+            font-weight: 600;
+            min-width: 120px;
+        }
+
+        .section-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .section-title {
+            color: #60a5fa;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9em;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .counter-box {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .counter-box.online {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        .counter-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85em;
+            margin-bottom: 8px;
+        }
+
+        .counter-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        .counter-box.online .counter-number {
+            color: #4ade80;
+        }
+
+        .links-section {
+            margin: 20px 0;
+        }
+
+        .link-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .link-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .link-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .channel-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .channel-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px;
+            text-decoration: none;
+            color: white;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .channel-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateX(5px);
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85em;
+        }
+
+        .footer a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .link-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .counter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="overlay"></div>
+
+    <div class="container">
+        <div class="card">
+            <h1>XEBEC | SP 🇪🇸 💎</h1>
+            <p class="subtitle">Portfolio & Contact Hub</p>
+
+            <!-- Profile Info -->
+            <div class="info-section">
+                <div class="info-item">
+                    <span class="label">[π] Handle:</span>
+                    <span>@diwazz ✅</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">[π] Age:</span>
+                    <span>14</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">[π] Location:</span>
+                    <span>Nepal 🇳🇵</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">[π] Role:</span>
+                    <span>👩‍💻 Student & Learner 📚</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">[π] Status:</span>
+                    <span>Still Learning... 🚀</span>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="section-box">
+                <div class="section-title">[π] Skills</div>
+                <div class="skills-grid">
+                    <div>Python: 30%</div>
+                    <div>Java: Learning</div>
+                    <div>PHP: Learning</div>
+                    <div>C++: Learning</div>
+                    <div>HTML: Basic</div>
+                    <div>JavaScript: 3%</div>
+                </div>
+            </div>
+
+            <!-- Currently Learning -->
+            <div class="section-box">
+                <div class="section-title">[π] Currently Learning 📖</div>
+                <div>Python Full Stack | Java</div>
+            </div>
+
+            <!-- Setup -->
+            <div class="section-box">
+                <div class="section-title">[π] Setup 📱</div>
+                <div>Android | Termux | Pydroid | VS Code | Python 3.13 🖥</div>
+            </div>
+
+            <!-- Visitor Counter -->
+            <div class="counter-grid">
+                <div class="counter-box">
+                    <div class="counter-label">👁️ Total Visitors</div>
+                    <div class="counter-number" id="totalVisitors">2,847</div>
+                </div>
+                <div class="counter-box online">
+                    <div class="counter-label">👥 Online Now</div>
+                    <div class="counter-number" id="onlineUsers">5</div>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="links-section">
+                <div class="section-title">[π] My Links</div>
+                <div class="link-grid">
+                    <a href="https://github.com/DiwasKhatri07" target="_blank" class="link-item">💻 GitHub</a>
+                    <a href="https://guns.lol/diwaskhatri" target="_blank" class="link-item">🌐 Web</a>
+                    <a href="https://buymeacoffee.com/diwaskhatri" target="_blank" class="link-item">☕ Coffee</a>
+                    <a href="https://opencollective.com/diwas" target="_blank" class="link-item">🤝 Collective</a>
+                </div>
+            </div>
+
+            <!-- Channels -->
+            <div class="links-section">
+                <div class="section-title">[π] My Channels</div>
+                <div class="channel-list">
+                    <a href="https://t.me/+u4Sw7SGYIA5hNjU1" target="_blank" class="channel-item">
+                        <span>↳ Main Channel</span>
+                        <span>→</span>
+                    </a>
+                    <a href="https://t.me/+EJW-Je6FiKhlNzQ1" target="_blank" class="channel-item">
+                        <span>↳ Drop Channel</span>
+                        <span>→</span>
+                    </a>
+                    <a href="https://t.me/+GdyIpU_iiuY0ZGY1" target="_blank" class="channel-item">
+                        <span>↳ Backup Channel</span>
+                        <span>→</span>
+                    </a>
+                    <a href="https://t.me/+i5RQuIPyXmZjZjZl" target="_blank" class="channel-item">
+                        <span>↳ Group Chat</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="links-section">
+                <div class="section-title">[π] Contact</div>
+                <div class="channel-list">
+                    <a href="https://t.me/diwazz" target="_blank" class="channel-item">
+                        <span>↳ DM</span>
+                        <span>→</span>
+                    </a>
+                    <a href="https://t.me/AgentXManager_Bot" target="_blank" class="channel-item">
+                        <span>↳ Bot</span>
+                        <span>→</span>
+                    </a>
+                    <a href="https://t.me/RarXgod" target="_blank" class="channel-item">
+                        <span>↳ Owner</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="https://t.me/diwazz" target="_blank" class="cta-button">
+                Click Me → Message on Telegram
+            </a>
+
+            <!-- Footer -->
+            <div class="footer">
+                Owner: <a href="https://t.me/RarXgod" target="_blank">@RarXgod ✅</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update visitor counter every 12 hours
+        let totalVisitors = 2847;
+        let onlineUsers = 5;
+
+        function updateCounters() {
+            totalVisitors += Math.floor(Math.random() * 500) + 200;
+            onlineUsers = Math.floor(Math.random() * 9) + 2;
+            
+            document.getElementById('totalVisitors').textContent = totalVisitors.toLocaleString();
+            document.getElementById('onlineUsers').textContent = onlineUsers;
+        }
+
+        // Update online users every 30 seconds
+        setInterval(() => {
+            onlineUsers = Math.floor(Math.random() * 9) + 2;
+            document.getElementById('onlineUsers').textContent = onlineUsers;
+        }, 30000);
+
+        // Update total visitors every 12 hours
+        setInterval(updateCounters, 12 * 60 * 60 * 1000);
+    </script>
+</body>
+</html>
